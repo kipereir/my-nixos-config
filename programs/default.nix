@@ -1,8 +1,8 @@
 { lib, config, ... }:
 {
   imports = [
-    ./git.nix
     ./bash.nix
+    ./git.nix
     ./vim.nix
   ];
 

@@ -47,6 +47,7 @@
     enable = true;
 
     settings = {
+      # WARNING: do not expose on public network without overriding!
       PasswordAuthentication = true;
       PermitRootLogin = "yes";
     };

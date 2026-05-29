@@ -2,7 +2,9 @@
   description = "NixOS configuration for the apocalypse...";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # FIXME: only on this branch because of a weird rust bug literally the day i deployed... remove in a bit
+    # https://github.com/NixOS/nixpkgs/pull/524985
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
 
     disko = {
       url = "github:nix-community/disko";
@@ -25,16 +27,20 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-  };
 
-  nixConfig = {
-    extra-trusted-substituters = [
-      "https://cache.nixos.org"
-    ];
+    niri = {
+      url = "github:sodiboo/niri-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    extra-trusted-public-keys = [
-      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-    ];
+    noctalia = {
+      url = "github:noctalia-dev/noctalia-shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    catppuccin.url = "github:catppuccin/nix";
+
+    proxi.url = "github:kipereir/proxi";
   };
 
   outputs =
@@ -78,6 +84,9 @@
                 extraSpecialArgs = { inherit self inputs hostname; };
 
                 users = lib.genAttrs users (u: import ./users/${u}.nix);
+
+                backupFileExtension = "backup";
+                overwriteBackup = true;
               };
 
               sops = {
@@ -90,7 +99,9 @@
       };
     in
     {
-      nixosConfigurations = mkHost "testing-system" "x86_64-linux" [ "testuser" ];
+      nixosConfigurations =
+        mkHost "testing-system" "x86_64-linux" [ "testuser" ]
+        // mkHost "monkeys-corner" "x86_64-linux" [ "its-movie-time" ];
 
       formatter = forAllSystems (
         system:
@@ -107,7 +118,7 @@
             nil
             statix
             deadnix
-            # install.sh dependencies
+            # NOTE: install.sh dependencies
             ripgrep
             sops
             age

@@ -23,9 +23,9 @@
           ".config/nixpkgs"
           ".local/share/nix"
           ".local/state/nix"
-          "Documents"
-          "Media"
-          "Projects"
+          "files"
+          "media"
+          "projects"
         ];
 
         files = [ ];

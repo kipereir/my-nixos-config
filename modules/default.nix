@@ -16,7 +16,7 @@
 
     hardware = {
       disk = lib.mkOption {
-        type = lib.types.strMatching "/dev/[a-z]+";
+        type = lib.types.strMatching "/dev/[a-z]+.*";
         description = "Target installation disk device.";
       };
 

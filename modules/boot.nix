@@ -23,7 +23,7 @@
       enable = true;
       theme = config.plymouth-theme;
       themePackages = with pkgs; [
-        # By default we would install all themes
+        # NOTE: by default we would install all themes
         (adi1090x-plymouth-themes.override {
           selected_themes = [ config.plymouth-theme ];
         })

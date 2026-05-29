@@ -67,32 +67,42 @@ Only `/persist` needs to be backed up, everything else is wiped on boot and rege
 
 ### Extending systems
 
-Copy the respective `template.nix` and follow instructions.
+Copy the respective `template.nix` and follow instructions. **Only add modules that are necessary to set up at a system level. Only add programs that are common to many users and would benefit from declarative management. Other software should be accessed from devshells in the projects directory.**
 
 ## Index
 
 ### Hosts
 
 - `testing-system`: figure out `disko` and `impermanence`
+- `monkeys-corner`: watch movies ~and play games~
 
 ### Users
 
 - `testuser`: primary on `testing-system`
+- `its-movie-time`: autologin on `monkeys-corner` and spawn `proxi`
 
 ### Modules
 
 - [default] `boot`: systemd services (aside from in `impermanence`)
 - [default] `impermanence`: wipe root every boot
 - [default] `networking`: enable firewall and set DNS
-- [default] `nix-settings`: configure gc, include binary caches
+- [default] `nix-settings`: configure gc, include binary caches and overlays
 - `disko`: create filesystem automatically (with nixos-anywhere)
+- `niri`: set up wm, greeter, and keyd overrides
+- `proxi`: add remote mouse, configure uinput/ydotool
 
 ### Programs
 
-- [default] `git`: global configs
 - [default] `bash`: alias common commands
+- [default] `git`: global configs
 - [default] `vim`: set common options
+- `noctalia`: configure wm and graphical shell
+	+ `cursors`: optional theming from FuchsiaOS and Catppuccin
+	+ `alacritty`: enable and install nerd fonts
+	+ `librewolf`: set up web browser with extensions and search engines
 
 ## Ideas
+- Add wine + GPU passthrough to `monkeys-corner`
+- Port laptop to NixOS
 - Coming soon...
 
