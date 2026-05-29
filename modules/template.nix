@@ -1,0 +1,4 @@
+{ ... }:
+{
+  # Define system-level configuration
+}
