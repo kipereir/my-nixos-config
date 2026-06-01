@@ -2,9 +2,7 @@
   description = "NixOS configuration for the apocalypse...";
 
   inputs = {
-    # FIXME: only on this branch because of a weird rust bug literally the day i deployed... remove in a bit
-    # https://github.com/NixOS/nixpkgs/pull/524985
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     disko = {
       url = "github:nix-community/disko";

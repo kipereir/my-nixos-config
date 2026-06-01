@@ -37,35 +37,35 @@
         "Add" = [
           {
             "Name" = "Startpage";
-            "URLTemplate" = "https://www.startpage.com/sp/search?query=%s";
+            "URLTemplate" = "https://www.startpage.com/sp/search?query={searchTerms}";
             "Method" = "GET";
             "IconURL" = "https://cdn.startpage.com/sp/cdn/favicons/mobile/apple-icon-57x57.png";
-            "SuggestURLTemplate" = "https://www.startpage.com/osuggestions?q=%s";
+            "SuggestURLTemplate" = "https://www.startpage.com/osuggestions?q={searchTerms}";
           }
           {
             "Name" = "Wikipedia (en)";
-            "URLTemplate" = "https://en.wikipedia.org/wiki/Special:Search?search=%s";
+            "URLTemplate" = "https://en.wikipedia.org/wiki/Special:Search?search={searchTerms}";
             "Method" = "GET";
             "IconURL" = "https://en.wikipedia.org/static/favicon/wikipedia.ico";
             "Alias" = "@w";
           }
           {
             "Name" = "YouTube";
-            "URLTemplate" = "https://www.youtube.com/results?search_query=%s";
+            "URLTemplate" = "https://www.youtube.com/results?search_query={searchTerms}";
             "Method" = "GET";
             "IconURL" = "https://www.youtube.com/s/desktop/8194554b/img/favicon.ico";
             "Alias" = "@yt";
           }
           {
             "Name" = "Wiktionary (en)";
-            "URLTemplate" = "https://en.wiktionary.org/w/index.php?title=Special:Search&search=%s";
+            "URLTemplate" = "https://en.wiktionary.org/w/index.php?title=Special:Search&search={searchTerms}";
             "Method" = "GET";
             "IconURL" = "https://en.wiktionary.org/static/favicon/wiktionary/en.ico";
             "Alias" = "@dic";
           }
           {
             "Name" = "Wolfram | Alpha";
-            "URLTemplate" = "https://www.wolframalpha.com/input?i=%s";
+            "URLTemplate" = "https://www.wolframalpha.com/input?i={searchTerms}";
             "Method" = "GET";
             "IconURL" =
               "https://www.wolframalpha.com/_next/static/images/favicon_b48d893b991ff67016124a4d51822e63.ico";

@@ -29,7 +29,6 @@ in
   screenScale = scale;
   startupCommands = [
     "wlr-randr --output HDMI-A-1 --mode 3840x2160 --scale ${builtins.toString scale}"
-    "env XDG_SESSION_TYPE=wayland proxi"
   ];
 
   system.stateVersion = "25.05";
