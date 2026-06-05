@@ -1,6 +1,7 @@
 { lib, users, ... }:
 {
   imports = [
+    ./disko.nix
     ./boot.nix
     ./impermanence.nix
     ./networking.nix
@@ -38,9 +39,9 @@
 
     plymouth-theme = lib.mkOption {
       type = lib.types.enum [
-        "rings"
+        "abstract_ring"
         "colorful_sliced"
-        "circle_alt"
+        "rings"
       ];
       default = "rings";
       description = "Selected boot splash theme (https://github.com/adi1090x/plymouth-themes).";

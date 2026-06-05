@@ -13,7 +13,7 @@
     git
     wget
     curl
-    htop
+    btop
     tree
     pciutils
     usbutils
@@ -52,6 +52,8 @@
       PermitRootLogin = "yes";
     };
   };
+
+  services.udisks2.enable = true;
 
   console = {
     font = "Lat2-Terminus16";

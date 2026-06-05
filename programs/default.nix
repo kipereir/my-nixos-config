@@ -3,7 +3,7 @@
   imports = [
     ./bash.nix
     ./git.nix
-    ./vim.nix
+    ./helix.nix
   ];
 
   options = {

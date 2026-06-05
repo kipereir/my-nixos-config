@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 {
   imports = [
     ./.
@@ -6,16 +6,18 @@
   ];
 
   wallpaper = ../assets/wallpapers/alphacoders-1026346_retro-wave-dream_by_visualdon.jpg;
-
   pfp = ../assets/twitter-1561125464369795073_RidiculouslyDetailedMoonPictureInFull_by_AJamesMcCarthy_edited.png;
-
   cursor-color = "pop";
 
-  catppuccin.flavor = "mocha";
+  catppuccin = {
+    flavor = "mocha";
+    accent = "peach";
+  };
 
   programs.noctalia-shell.settings = {
     idle.enabled = false;
     location.name = "Waterloo, ON";
+    nightLight.enabled = lib.mkForce false;
   };
 
   programs.niri.settings = {
@@ -43,20 +45,40 @@
         };
       }
     ];
+
+    layout = {
+      preset-column-widths = [
+        { proportion = 0.33333; }
+        { proportion = 0.5; }
+        { proportion = 0.66667; }
+        { proportion = 1.0; }
+      ];
+
+      preset-window-heights = [
+        { proportion = 0.33333; }
+        { proportion = 0.5; }
+        { proportion = 0.66667; }
+        { proportion = 1.0; }
+      ];
+
+      default-column-width = {
+        proportion = 1.0;
+      };
+    };
   };
 
   xdg.desktopEntries = {
     proxi = {
-      categories = [
-        "Network"
-        "RemoteAccess"
-      ];
       type = "Application";
       icon = "${inputs.proxi}/build/icon.png";
       exec = "env XDG_SESSION_TYPE=wayland proxi";
       genericName = "Remote Mouse";
       name = "Proxi";
       terminal = false;
+      categories = [
+        "Network"
+        "RemoteAccess"
+      ];
     };
   };
 
@@ -67,8 +89,10 @@
           sleep 5
           env XDG_SESSION_TYPE=wayland proxi
         '';
+
         executable = true;
       };
+
       ".config/proxi/config.yaml" = {
         text = ''
           mouseSensitivity: 1.0

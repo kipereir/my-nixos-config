@@ -6,12 +6,9 @@
     # nixos-generate-config --show-hardware-config --no-filesystems > ../hosts/${hostname}_hw-config.nix
     # if not using install.sh!
     ./${hostname}_hw-config.nix
-    # Uncomment if deploying with install.sh
-    # ../modules/disko.nix
     # Any non-default modules to include
   ];
 
-  # Define if using disko
   # hardware = {
   #   disk = "/dev/vda";
   #   ram = "8G";

@@ -8,6 +8,8 @@
     home = {
       packages = with pkgs; [
         ripgrep
+        devenv
+        yazi
         fd
         bat
         eza

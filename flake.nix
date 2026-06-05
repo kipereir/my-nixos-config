@@ -21,11 +21,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     niri = {
       url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -38,21 +33,20 @@
 
     catppuccin.url = "github:catppuccin/nix";
 
+    zen-browser = {
+      url = "github:youwen5/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     proxi.url = "github:kipereir/proxi";
+
+    zenbook-duo-kb-bk.url = "path:modules/zenbook-duo-kb-bk";
   };
 
   outputs =
-    inputs@{
-      self,
-      nixpkgs,
-      treefmt-nix,
-      ...
-    }:
+    inputs@{ self, nixpkgs, ... }:
     let
       inherit (nixpkgs) lib;
-
-      systems = [ "x86_64-linux" ];
-      forAllSystems = lib.genAttrs systems;
 
       mkHost = hostname: system: users: {
         "${hostname}" = lib.nixosSystem {
@@ -72,6 +66,7 @@
             inputs.impermanence.nixosModules.impermanence
             inputs.home-manager.nixosModules.home-manager
             inputs.sops-nix.nixosModules.sops
+
             ./hosts/${hostname}.nix
 
             {
@@ -99,30 +94,7 @@
     {
       nixosConfigurations =
         mkHost "testing-system" "x86_64-linux" [ "testuser" ]
-        // mkHost "monkeys-corner" "x86_64-linux" [ "its-movie-time" ];
-
-      formatter = forAllSystems (
-        system:
-        (treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} {
-          projectRootFile = "flake.nix";
-          programs.nixfmt.enable = true;
-        }).config.build.wrapper
-      );
-
-      devShells = forAllSystems (system: {
-        default = nixpkgs.legacyPackages.${system}.mkShell {
-          packages = with nixpkgs.legacyPackages.${system}; [
-            nixfmt
-            nil
-            statix
-            deadnix
-            # NOTE: install.sh dependencies
-            ripgrep
-            sops
-            age
-            ssh-to-age
-          ];
-        };
-      });
+        // mkHost "monkeys-corner" "x86_64-linux" [ "its-movie-time" ]
+        // mkHost "perfect-shadow" "x86_64-linux" [ "daydreamer" ];
     };
 }

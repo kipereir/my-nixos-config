@@ -3,7 +3,6 @@
   imports = [
     ./.
     ./${hostname}_hw-config.nix
-    ../modules/disko.nix
   ];
 
   hardware = {

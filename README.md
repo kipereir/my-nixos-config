@@ -54,7 +54,7 @@ device
 	└── cryptroot
 		├── nixos-swap volume
 		├── nixos-system volume (btrfs)
-		│  	├── root subvol
+		│	├── root subvol
 		│	└── nix subvol
 		└── nixos-persist volume (ext4)
 			├── (data directories)
@@ -67,42 +67,49 @@ Only `/persist` needs to be backed up, everything else is wiped on boot and rege
 
 ### Extending systems
 
-Copy the respective `template.nix` and follow instructions. **Only add modules that are necessary to set up at a system level. Only add programs that are common to many users and would benefit from declarative management. Other software should be accessed from devshells in the projects directory.**
+Copy the respective `template.nix` and follow instructions. **Only add modules that are necessary to set up at a system level. Only add programs that are common to many users and would benefit from declarative management. Other software should be accessed with [devenv](https://devenv.sh/basics/) in the projects directory.**
 
 ## Index
 
 ### Hosts
 
-- `testing-system`: figure out `disko` and `impermanence`
-- `monkeys-corner`: watch movies ~and play games~
+- `testing-system`: figure out `disko` and `impermanence` (QEMU VM)
+- `monkeys-corner`: watch movies ~and play games~ (Ryzen 3 1200 + GTX 1050 Ti)
+- `perfect-shadow`: work/school laptop (Zenbook DUO UX8406M)
 
 ### Users
 
 - `testuser`: primary on `testing-system`
 - `its-movie-time`: autologin on `monkeys-corner` and spawn `proxi`
+- `daydreamer`: my default profile
 
 ### Modules
 
+- [default] `disko`: create filesystem automatically (with nixos-anywhere)
 - [default] `boot`: systemd services (aside from in `impermanence`)
 - [default] `impermanence`: wipe root every boot
 - [default] `networking`: enable firewall and set DNS
 - [default] `nix-settings`: configure gc, include binary caches and overlays
-- `disko`: create filesystem automatically (with nixos-anywhere)
 - `niri`: set up wm, greeter, and keyd overrides
 - `proxi`: add remote mouse, configure uinput/ydotool
+- `zenbook-duo-kb-bk`: toggle keyboard backlight on `perfect-shadow`
+
+Also included: `vim`, `git`, `wget`, `curl`, `btop`, `tree`, `pciutils`, `usbutils`, with `niri` (`wlr-randr`), with `proxi` (`ydotool`)
 
 ### Programs
 
-- [default] `bash`: alias common commands
+- [default] `bash`: alias common commands and install devenv hook
 - [default] `git`: global configs
-- [default] `vim`: set common options
+- [default] `helix`: integrate lazygit and treefmt
 - `noctalia`: configure wm and graphical shell
 	+ `cursors`: optional theming from FuchsiaOS and Catppuccin
 	+ `alacritty`: enable and install nerd fonts
 	+ `librewolf`: set up web browser with extensions and search engines
 
-## Ideas
-- Add wine + GPU passthrough to `monkeys-corner`
-- Port laptop to NixOS
-- Coming soon...
+Also included: `ripgrep`, `devenv`, `yazi`, `fd`, `bat`, `eza`, `jq`, `unzip`, `zip`, `lazygit`, with `noctalia` (`swayimg`, `kew`, `mpv`, `sioyek`), for `daydreamer` (`zen-browser`)
 
+## Ideas
+- Add wine + GPU passthrough to play games
+- Implement Pi-hole + NAS server
+- Port workstation to NixOS
+- Coming soon...

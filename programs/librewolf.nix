@@ -57,10 +57,10 @@
             "Alias" = "@yt";
           }
           {
-            "Name" = "Wiktionary (en)";
-            "URLTemplate" = "https://en.wiktionary.org/w/index.php?title=Special:Search&search={searchTerms}";
+            "Name" = "OneLook";
+            "URLTemplate" = "https://www.onelook.com/?w={searchTerms}";
             "Method" = "GET";
-            "IconURL" = "https://en.wiktionary.org/static/favicon/wiktionary/en.ico";
+            "IconURL" = "https://www.onelook.com/favicon.ico";
             "Alias" = "@dic";
           }
           {

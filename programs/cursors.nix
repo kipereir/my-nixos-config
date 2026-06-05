@@ -26,6 +26,7 @@ let
         } $out/share/icons/${name}
       '';
     };
+  # INFO: to get hash:
   # hash=$(nix-prefetch-url --unpack "$url")
   # nix hash convert --hash-algo sha256 "$hash"
   fuchsia-cursors = {
@@ -66,7 +67,7 @@ in
     size = 24 * osConfig.screenScale;
   }
   // lib.optionalAttrs (
-    config.cursor-color != null || builtins.hasAttr config.cursor-color fuchsia-cursors
+    config.cursor-color != null && builtins.hasAttr config.cursor-color fuchsia-cursors
   ) fuchsia-cursors."${config.cursor-color}";
 
   catppuccin.cursors = lib.optionalAttrs (config.cursor-color != null) {

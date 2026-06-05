@@ -9,9 +9,15 @@
       la = "ls -A";
       l = "ls -CF";
       ".." = "cd ..";
-      tree = "tree --gitignore -aL 3";
+      amount = "udisksctl mount -b";
+      unmount = "udisksctl unmount -b";
+      noreboot = "sudo nixos-rebuild boot --flake .";
+      noreswitch = "sudo nixos-rebuild switch --flake .";
     };
 
-    initExtra = "bind 'set completion-ignore-case on'";
+    initExtra = ''
+      bind 'set completion-ignore-case on'
+      eval "$(devenv hook bash)"
+    '';
   };
 }

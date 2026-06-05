@@ -6,7 +6,6 @@ in
   imports = [
     ./.
     ./${hostname}_hw-config.nix
-    ../modules/disko.nix
     ../modules/niri.nix
     ../modules/proxi.nix
   ];
@@ -28,7 +27,7 @@ in
   plymouth-theme = "colorful_sliced";
   screenScale = scale;
   startupCommands = [
-    "wlr-randr --output HDMI-A-1 --mode 3840x2160 --scale ${builtins.toString scale}"
+    "wlr-randr --output HDMI-A-1 --mode 3840x2160 --scale ${toString scale}"
   ];
 
   system.stateVersion = "25.05";

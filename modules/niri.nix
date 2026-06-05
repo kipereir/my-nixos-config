@@ -65,8 +65,9 @@
         command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd niri";
         user = "greeter";
       };
-
-      initial_session = lib.optionalAttrs (config.autoLogin != null) {
+    }
+    // lib.optionalAttrs (config.autoLogin != null) {
+      initial_session = {
         command = "${pkgs.niri}/bin/niri";
         user = config.autoLogin;
       };
