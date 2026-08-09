@@ -50,6 +50,14 @@
             "Alias" = "@w";
           }
           {
+            "Name" = "OpenStreetMap";
+            "URLTemplate" = "https://www.openstreetmap.org/search?query={searchTerms}";
+            "Method" = "GET";
+            "IconURL" =
+              "https://www.openstreetmap.org/assets/favicon-194x194-79d3fb0152c735866e64b1d7535d504483cd13c2fad0131a6142bd9629d30de2.png";
+            "Alias" = "@map";
+          }
+          {
             "Name" = "YouTube";
             "URLTemplate" = "https://www.youtube.com/results?search_query={searchTerms}";
             "Method" = "GET";

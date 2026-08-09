@@ -48,6 +48,11 @@
             ":reload-all"
           ];
         };
+
+        z = {
+          s = ":toggle soft-wrap.enable";
+          w = ":toggle whitespace.render all none";
+        };
       };
     };
   };

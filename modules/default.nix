@@ -40,10 +40,10 @@
     plymouth-theme = lib.mkOption {
       type = lib.types.enum [
         "abstract_ring"
+        "circle_alt"
         "colorful_sliced"
-        "rings"
       ];
-      default = "rings";
+      default = "abstract_ring";
       description = "Selected boot splash theme (https://github.com/adi1090x/plymouth-themes).";
     };
   };

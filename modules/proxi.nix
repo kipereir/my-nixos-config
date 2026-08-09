@@ -7,7 +7,7 @@
 }:
 {
   environment.systemPackages = [
-    inputs.proxi.packages.${pkgs.stdenv.system}.default
+    inputs.proxi.packages.${pkgs.stdenv.hostPlatform.system}.default
     pkgs.ydotool
   ];
 

@@ -3,12 +3,12 @@
   imports = [
     ./.
     ../programs/noctalia.nix
+    ../programs/my-vm-launcher.nix
   ];
 
   wallpaper = ../assets/wallpapers/alphacoders-1026346_retro-wave-dream_by_visualdon.jpg;
   pfp = ../assets/twitter-1561125464369795073_RidiculouslyDetailedMoonPictureInFull_by_AJamesMcCarthy_edited.png;
   cursor-color = "pop";
-
   catppuccin = {
     flavor = "mocha";
     accent = "peach";

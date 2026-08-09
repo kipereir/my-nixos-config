@@ -33,7 +33,6 @@ in
           default = null;
           description = "Path to wallpaper in this repo.";
         };
-
         pfp = lib.mkOption {
           type = with lib.types; nullOr path;
           default = null;
@@ -44,15 +43,29 @@ in
   ];
 
   home = {
-    file.".cache/noctalia/wallpapers.json" = lib.optionalAttrs (config.wallpaper != null) {
-      text = builtins.toJSON {
-        defaultWallpaper = config.wallpaper;
+    file = {
+      ".cache/noctalia/wallpapers.json" = lib.optionalAttrs (config.wallpaper != null) {
+        text = builtins.toJSON {
+          defaultWallpaper = config.wallpaper;
+        };
+      };
+
+      ".peaclock.sh" = {
+        text = ''
+          #!/usr/bin/env bash
+          if ! pgrep peaclock; then
+            alacritty --class peaclock -e peaclock
+          else
+            pkill peaclock
+          fi
+        '';
+
+        executable = true;
       };
     };
 
     persistence."/persist" = {
       directories = [
-        ".config/noctalia"
         ".cache/noctalia"
       ];
     };
@@ -62,15 +75,17 @@ in
       kew
       mpv
       sioyek
+      peaclock
     ];
   };
 
   catppuccin.enable = true;
-
+  catppuccin.autoEnable = true;
   programs.fastfetch.enable = true;
 
   programs.niri = {
     enable = true;
+    package = pkgs.niri-unstable;
 
     settings = {
       hotkey-overlay.skip-at-startup = true;
@@ -99,6 +114,25 @@ in
           matches = [ { app-id = "swayimg"; } ];
           open-fullscreen = true;
         }
+        {
+          matches = [ { app-id = "peaclock"; } ];
+          open-floating = true;
+          opacity = 0.5;
+
+          default-floating-position = {
+            x = 0;
+            y = 0;
+            relative-to = "top-left";
+          };
+
+          default-window-height = {
+            proportion = 1.0;
+          };
+
+          default-column-width = {
+            proportion = 1.0;
+          };
+        }
       ];
 
       layout = {
@@ -116,6 +150,7 @@ in
         "Mod+Return".action.spawn = "alacritty";
         "Ctrl+Alt+T".action.spawn = "alacritty";
         "Mod+Apostrophe".action.spawn = "librewolf";
+        "Mod+C".action.spawn = "${config.home.homeDirectory}/.peaclock.sh";
         "XF86AudioPlay".action.spawn = noctalia "media play";
         "XF86AudioPause".action.spawn = noctalia "media pause";
         "XF86AudioPrev".action.spawn = noctalia "media previous";

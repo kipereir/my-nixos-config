@@ -36,6 +36,9 @@
 
   nixpkgs = {
     config.allowUnfree = lib.mkDefault false;
-    overlays = [ inputs.niri.overlays.niri ];
+    overlays = [
+      inputs.niri.overlays.niri
+      inputs.alacritty-theme.overlays.default
+    ];
   };
 }

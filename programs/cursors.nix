@@ -64,6 +64,7 @@ in
   ];
 
   home.pointerCursor = {
+    enable = true;
     size = 24 * osConfig.screenScale;
   }
   // lib.optionalAttrs (

@@ -1,6 +1,16 @@
-{ pkgs, ... }:
 {
-  imports = [ ../programs ];
+  hostname,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  imports = [
+    ../programs
+  ]
+  ++ lib.optionals (builtins.pathExists ./default_${hostname}.nix) [
+    ./default_${hostname}.nix
+  ];
 
   config = {
     programs.home-manager.enable = true;
@@ -19,6 +29,7 @@
       ];
 
       persistence."/persist" = {
+        files = [ ];
         directories = [
           ".ssh"
           ".gnupg"
@@ -26,11 +37,10 @@
           ".local/share/nix"
           ".local/state/nix"
           "files"
+          "immobile"
           "media"
           "projects"
         ];
-
-        files = [ ];
       };
     };
 

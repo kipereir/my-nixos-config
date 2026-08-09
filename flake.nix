@@ -26,12 +26,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # TODO: update to v5
     noctalia = {
-      url = "github:noctalia-dev/noctalia-shell";
+      url = "github:noctalia-dev/noctalia/legacy-v4";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     catppuccin.url = "github:catppuccin/nix";
+
+    alacritty-theme.url = "github:alexghr/alacritty-theme.nix";
 
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
@@ -76,7 +79,14 @@
 
                 extraSpecialArgs = { inherit self inputs hostname; };
 
-                users = lib.genAttrs users (u: import ./users/${u}.nix);
+                users = lib.genAttrs users (u: {
+                  imports = [
+                    ./users/${u}.nix
+                  ]
+                  ++ lib.optionals (builtins.pathExists ./users/${u}_${hostname}.nix) [
+                    ./users/${u}_${hostname}.nix
+                  ];
+                });
 
                 backupFileExtension = "backup";
                 overwriteBackup = true;
@@ -95,6 +105,7 @@
       nixosConfigurations =
         mkHost "testing-system" "x86_64-linux" [ "testuser" ]
         // mkHost "monkeys-corner" "x86_64-linux" [ "its-movie-time" ]
-        // mkHost "perfect-shadow" "x86_64-linux" [ "daydreamer" ];
+        // mkHost "perfect-shadow" "x86_64-linux" [ "daydreamer" ]
+        // mkHost "genesis-driver" "x86_64-linux" [ "daydreamer" ];
     };
 }
